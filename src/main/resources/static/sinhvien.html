@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Khai báo sinh viên tốt nghiệp</title>
+</head>
+<body>
+<h2>Form khai báo thông tin tốt nghiệp</h2>
+
+<div th:if="${param.success}">
+    <p style="color: green;">Lưu thành công!</p>
+</div>
+
+<form th:action="@{/sinhvien}" method="post">
+
+    <fieldset>
+        <legend>Thông tin sinh viên (SINHVIEN)</legend>
+        So CMND*: <input name="soCmnd" required/><br/>
+        Họ tên*: <input name="hoTen" required/><br/>
+        Email: <input name="email"/><br/>
+        Số ĐT: <input name="soDt"/><br/>
+        Địa chỉ: <input name="diaChi"/><br/>
+    </fieldset>
+
+    <fieldset>
+        <legend>Thông tin tốt nghiệp (TOT_NGHIEP)</legend>
+
+        Trường*: 
+        <select name="maTruong" required>
+            <option value="">-- Chọn trường --</option>
+            <option th:each="t : ${dsTruong}"
+                    th:value="${t.maTruong}"
+                    th:text="${t.tenTruong}">
+            </option>
+        </select><br/>
+
+        Ngành*: 
+        <select name="maNganh" required>
+            <option value="">-- Chọn ngành --</option>
+            <option th:each="n : ${dsNganh}"
+                    th:value="${n.maNganh}"
+                    th:text="${n.tenNganh}">
+            </option>
+        </select><br/>
+
+        Hệ TN: <input name="heTN"/><br/>
+        Ngày TN*: <input type="date" name="ngayTN" required/><br/>
+        Loại TN: <input name="loaiTN"/><br/>
+    </fieldset>
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
